@@ -15,6 +15,13 @@ It is **not** the AppImage attached to the GitHub release of the same tag: that 
 CI build with a different SHA-256 and a different embedded `cadrs-onshape` binary (although
 the embedded Electron app code is identical). See [§5](#5-the-github-release-asset-is-a-different-build).
 
+> **Update 2026-12-15.** The project and its build source were moved out of `business/` into
+> `~/Documents/00_projects/cadrs_onshape_importer/`. The full checkout is now the gitignored
+> `sources/cadrs-fork/` in that project, and the build caches are under `builds/.cache/`; the
+> `~/Documents/business/_quarantine-20261210/...` paths below are where the sources were found
+> and verified at analysis time. A fresh local build made after the move is recorded in
+> [`builds/README.md`](../builds/README.md).
+
 ## 1. The artifact
 
 | Item | Value |
@@ -40,7 +47,7 @@ version.
 | Commit | `d265fc3003dd069003f3f60458df2f4539f3354a` — "Onshape importer: read the report from the run folder (0.1.10 regression fix)", 2026-11-27T14:51:19+02:00 |
 | Tag | `onshape-importer-v0.1.10` (lightweight tag on that commit) |
 | Merge-base with upstream `main` | `445a6deb768bb3b3497c05c5ec56d8971e5d0ffc` |
-| Local checkout | `~/Documents/business/_quarantine-20261210/admin_local_tools/CADrs_linux_buids/cadrs` |
+| Local checkout | `sources/cadrs-fork/` in this project (moved on 2026-12-15 from `~/Documents/business/_quarantine-20261210/admin_local_tools/CADrs_linux_buids/cadrs`) |
 | App version | 0.1.10 (`tools/onshape/desktop/package.json`) |
 | Rust workspace version | 0.2.9 (root `Cargo.toml`; this is the `cadrs-onshape` CLI's version string, not the AppImage version) |
 
