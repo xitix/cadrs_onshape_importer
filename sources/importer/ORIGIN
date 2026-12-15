@@ -1,0 +1,12 @@
+# Origin of the files under sources/importer (not the AppImage).
+# The AppImage and its provenance are documented in docs/SOURCES.md.
+repo = https://github.com/xitix/cadrs
+upstream = https://github.com/rvdende/cadrs
+branch = onshape-importer-v2
+commit = d265fc3003dd069003f3f60458df2f4539f3354a
+tag = onshape-importer-v0.1.10
+merge_base = 445a6deb768bb3b3497c05c5ec56d8971e5d0ffc
+app = cadrs Onshape Importer
+app_version = 0.1.10
+rust_workspace_version = 0.2.9
+snapshot_date = 2026-12-15
