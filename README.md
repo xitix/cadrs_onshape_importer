@@ -226,6 +226,37 @@ embedded `cadrs-onshape` binary. The installed AppImage is the local build, not 
 download. The extractor itself is independent of that binary; it reads the run report and
 `.cadrs` packages.
 
+## Builds (AppImage)
+
+A fresh local AppImage build lives in `builds/`:
+
+- `builds/cadrs_onshape_importer-0.1.10-local-20261215.AppImage` — 0.1.10 rebuilt from
+  `sources/cadrs-fork` (tag `onshape-importer-v0.1.10`, commit `d265fc30`) overlaid with
+  `sources/importer/`; SHA-256
+  `f11f295b8b64a6e1b3a2732dc9fe47d2614b6ad6c0f5ffdaecad325c650eea24`; details in
+  [`builds/README.md`](builds/README.md).
+- The installed `~/AppImages/cadrs_onshape_importer.appimage` was **not** replaced. It remains
+  the earlier local 0.1.10 build (`0a83e384…`).
+
+Build it again with:
+
+```sh
+scripts/build-appimage.sh
+```
+
+The build needs the full cadrs fork checkout at `sources/cadrs-fork` (gitignored, about 8.7 GB)
+with the app's `node_modules` and the Rust target cache. If it is missing, clone it first:
+
+```sh
+git clone --branch onshape-importer-v0.1.10 https://github.com/xitix/cadrs.git sources/cadrs-fork
+(cd sources/cadrs-fork/tools/onshape/desktop && npm ci --no-audit --no-fund)
+```
+
+The script overlays `sources/importer/` over the checkout, runs the app tests and
+`tools/onshape/build.sh`, then copies the new AppImage into `builds/` with a `.sha256` file.
+`builds/` artifacts and the full checkout are gitignored. This is a rebuild of the 0.1.10
+Electron importer; the extractor is a separate Node CLI and is not bundled into the AppImage.
+
 ## Repository layout
 
 ```
@@ -237,7 +268,12 @@ src/diff.mjs                semantic diff and feature summaries
 src/analyze.mjs             importer report + comparison -> tickets
 src/tickets.mjs             Markdown drafts, INDEX.md, tickets.json
 src/report.mjs              analysis.md / comparison.md
+scripts/build-appimage.sh   local AppImage build (needs sources/cadrs-fork)
 sources/importer/           preserved 0.1.10 importer source snapshot
+sources/cadrs-fork/         full fork build checkout (gitignored, ~8.7 GB)
+builds/                     local AppImage builds, logs, caches (artifacts gitignored)
+repaired/                   local repaired .cadrs packages (gitignored)
+reports/                    generated analysis and tickets (gitignored)
 docs/SOURCES.md             provenance, hashes, rebuild instructions
 docs/EXAMPLE.md             sanitized walkthrough of the worked example
 test/                       synthetic fixtures and tests (no private design data)

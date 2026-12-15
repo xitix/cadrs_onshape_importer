@@ -8,6 +8,11 @@ artifact from commit `d265fc3003dd069003f3f60458df2f4539f3354a` of
 For the full evidence (hashes, release-vs-local difference, what was left out) see
 [`../docs/SOURCES.md`](../docs/SOURCES.md).
 
+The full checkout used for the local build is kept at `sources/cadrs-fork/` (gitignored, about
+8.7 GB, with `node_modules` and the Rust target cache). `scripts/build-appimage.sh` overlays this
+snapshot onto it, builds the AppImage and copies it into `builds/`. See
+[`../builds/README.md`](../builds/README.md).
+
 ## Layout
 
 | Path | Contents |

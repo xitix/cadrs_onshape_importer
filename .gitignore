@@ -4,7 +4,19 @@ node_modules/
 .analysis/
 # generated reports for private documents (not committed)
 reports/
+# local repaired packages for private designs
+repaired/
+# full cadrs fork checkout used to build the AppImage (kept locally)
+sources/cadrs-fork/
 # build output of the source snapshot
 sources/**/node_modules/
 sources/**/dist/
 sources/**/target/
+# local build artifacts and caches
+builds/*.AppImage
+builds/*.appimage
+builds/*.sha256
+builds/*.log
+builds/linux-unpacked/
+builds/.cache/
+builds/logs/
