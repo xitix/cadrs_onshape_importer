@@ -1,0 +1,10 @@
+node_modules/
+# local working copies of the AppImage and the analysis scratch
+.extract/
+.analysis/
+# generated reports for private documents (not committed)
+reports/
+# build output of the source snapshot
+sources/**/node_modules/
+sources/**/dist/
+sources/**/target/

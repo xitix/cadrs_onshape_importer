@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "tool": {
+    "name": "onshape-ticket-extractor",
+    "version": "0.1.0"
+  },
+  "generatedAt": "2001-02-03T04:05:06.000Z",
+  "run": {
+    "dir": "runs/2026-01-02-03-04-05",
+    "importerVersion": "0.1.10",
+    "report": "runs/2026-01-02-03-04-05/import-report.json"
+  },
+  "documents": [
+    {
+      "name": "Demo Bracket",
+      "onshapeId": "111122223333444455556666",
+      "cadrsId": "aaaa0000-0000-4000-8000-000000000001",
+      "runCadrs": "runs/2026-01-02-03-04-05/cadrs/Demo Bracket.cadrs",
+      "repairedCadrs": "repaired/Demo Bracket.cadrs"
+    },
+    {
+      "name": "Bracket Demo",
+      "onshapeId": "aaaa1111bbbb2222cccc3333",
+      "cadrsId": null
+    }
+  ],
+  "tickets": [
+    {
+      "key": "onshape-import:extrude:none-of-its-n-selections-could-be-translated",
+      "title": "Onshape import: Extrude skipped when none of its selections can be translated",
+      "severity": "high",
+      "origin": "missing",
+      "reason": "none of its N selections could be translated",
+      "labels": [
+        "onshape-import",
+        "translation"
+      ],
+      "occurrences": 3,
+      "documents": [
+        {
+          "name": "Demo Bracket",
+          "onshapeId": "111122223333444455556666",
+          "cadrsId": "aaaa0000-0000-4000-8000-000000000001"
+        }
+      ],
+      "elements": [
+        "Part Studio 1"
+      ],
+      "examples": [
+        {
+          "document": "Demo Bracket",
+          "element": "Part Studio 1",
+          "elementKind": "partstudio",
+          "feature": "Extrude 3",
+          "featureKind": "extrude",
+          "outcome": "skipped",
+          "reason": "none of its 1 selections could be translated",
+          "repaired": null
+        },
+        {
+          "document": "Demo Bracket",
+          "element": "Part Studio 1",
+          "elementKind": "partstudio",
+          "feature": "Extrude 4",
+          "featureKind": "extrude",
+          "outcome": "skipped",
+          "reason": "none of its 1 selections could be translated",
+          "repaired": {
+            "status": "not-found",
+            "feature": "Extrude 4",
+            "featureKind": "extrude",
+            "summary": "No matching feature was found in the locally repaired document."
+          }
+        }
+      ],
+      "timeline": [
+        {
+          "n": 1,
+          "name": "Sketch 1",
+          "type": "newSketch",
+          "info": "",
+          "cadrs": "ok"
+        },
+        {
+          "n": 2,
+          "name": "Extrude 1",
+          "type": "extrude",
+          "info": "operationType=NEW, depth=25 mm, symmetric=true",
+          "cadrs": "ok"
+        },
+        {
+          "n": 3,
+          "name": "Sketch 2",
+          "type": "newSketch",
+          "info": "",
+          "cadrs": "ok"
+        },
+        {
+          "n": 4,
+          "name": "Extrude 2",
+          "type": "extrude",
+          "info": "operationType=ADD, depth=5 mm",
+          "cadrs": "ok"
+        },
+        {
+          "n": 5,
+          "name": "Sketch 3",
+          "type": "newSketch",
+          "info": "",
+          "cadrs": "partial"
+        },
+        {
+          "n": 6,
+          "name": "Sheet metal model 1",
+          "type": "sheetMetalStart",
+          "info": "depth=25 mm, symmetric=true",
+          "cadrs": "skipped"
+        },
+        {
+          "n": 7,
+          "name": "Flange 1",
+          "type": "sheetMetalFlange",
+          "info": "distance=35 mm",
+          "cadrs": "skipped"
+        },
+        {
+          "n": 8,
+          "name": "Sketch 4",
+          "type": "newSketch",
+          "info": "",
+          "cadrs": "skipped"
+        },
+        {
+          "n": 9,
+          "name": "Extrude 3",
+          "type": "extrude",
+          "info": "operationType=REMOVE, depth=25 mm",
+          "cadrs": "skipped"
+        },
+        {
+          "n": 10,
+          "name": "Extrude 4",
+          "type": "extrude",
+          "info": "operationType=REMOVE, depth=25 mm",
+          "cadrs": "skipped"
+        },
+        {
+          "n": 11,
+          "name": "Extrude 5",
+          "type": "extrude",
+          "info": "operationType=REMOVE, depth=25 mm",
+          "cadrs": "skipped"
+        }
+      ],
+      "notes": [
+        "Timeline rows are copied from the import report; row order matches the Onshape feature list."
+      ],
+      "relatedKeys": [
+        "onshape-import:newsketch:sketch-plane-is-not-a-default-plane-or-a-planar-face-of-the-model"
+      ]
+    },
+    {
+      "key": "onshape-repair:added:sheet-metal-flange",
+      "title": "Onshape repair: local repair adds a sheet metal flange and extends Sketch 3",
+      "severity": "medium",
+      "origin": "repair",
+      "reason": "",
+      "labels": [
+        "onshape-import",
+        "repair",
+        "sheet-metal"
+      ],
+      "occurrences": 2,
+      "documents": [
+        {
+          "name": "Demo Bracket",
+          "onshapeId": "111122223333444455556666",
+          "cadrsId": "aaaa0000-0000-4000-8000-000000000001"
+        }
+      ],
+      "elements": [
+        "Part Studio 1"
+      ],
+      "examples": [
+        {
+          "document": "Demo Bracket",
+          "element": "Part Studio 1",
+          "elementKind": "partstudio",
+          "feature": "Flange 1",
+          "featureKind": "sheetMetalFlange",
+          "outcome": "added",
+          "reason": "",
+          "repaired": {
+            "status": "present-in-repaired",
+            "feature": "Flange 1",
+            "featureKind": "sheetMetalFlange",
+            "change": "added",
+            "summary": "Locally added the sheet metal flange (distance 35 mm) on the sheet metal model."
+          }
+        },
+        {
+          "document": "Demo Bracket",
+          "element": "Part Studio 1",
+          "elementKind": "partstudio",
+          "feature": "Sketch 3",
+          "featureKind": "newSketch",
+          "outcome": "changed",
+          "reason": "",
+          "repaired": {
+            "status": "covered-by-a-changed-feature",
+            "feature": "Sketch 3",
+            "featureKind": "newSketch",
+            "change": "changed",
+            "summary": "Locally extended Sketch 3 with additional points and a distance constraint."
+          }
+        }
+      ],
+      "repairEvidence": [
+        {
+          "document": "Demo Bracket",
+          "element": "Part Studio 1",
+          "feature": "Flange 1",
+          "featureKind": "sheetMetalFlange",
+          "change": "added",
+          "summary": "The importer skipped Flange 1; the repair adds a sheet metal flange feature (distance 35 mm, 90 deg bend).",
+          "changes": [
+            "features[6].kind: (absent) -> sheetMetalFlange",
+            "features[6].name: (absent) -> \"Flange 1\"",
+            "features[6].distance.value: (absent) -> 35",
+            "features[6].distance.unit: (absent) -> mm",
+            "features[6].edge: (absent) -> edge[0] of Sheet metal model 1",
+            "features[6].bend_angle.value: (absent) -> 90",
+            "features[6].bend_angle.unit: (absent) -> deg",
+            "features[6].bend_radius.value: (absent) -> 2",
+            "features[6].bend_radius.unit: (absent) -> mm",
+            "features[6].relief_type: (absent) -> default",
+            "features[6].relief_ratio.value: (absent) -> 0.5",
+            "features[6].relief_ratio.unit: (absent) -> dimensionless",
+            "features[6].sheet_metal_model: (absent) -> \"Sheet metal model 1\"",
+            "features[6].suppressed: (absent) -> false",
+            "features[6].parameters.length: (absent) -> 6",
+            "features[6].parameters[0].name: (absent) -> edge",
+            "features[6].parameters[1].name: (absent) -> distance",
+            "features[6].parameters[2].name: (absent) -> bendAngle",
+            "features[6].parameters[3].name: (absent) -> bendRadius",
+            "features[6].parameters[4].name: (absent) -> reliefType",
+            "features[6].parameters[5].name: (absent) -> reliefRatio",
+            "features[6].id: (absent) -> feature-flange-1"
+          ]
+        },
+        {
+          "document": "Demo Bracket",
+          "element": "Part Studio 1",
+          "feature": "Sketch 3",
+          "featureKind": "newSketch",
+          "change": "changed",
+          "summary": "The repair extends Sketch 3 with additional points and a distance constraint.",
+          "changes": [
+            "points.length: 8 -> 12",
+            "constraints.length: 6 -> 9",
+            "constraints[6].kind: (absent) -> distance",
+            "constraints[6].value: (absent) -> 25",
+            "points[8].x: (absent) -> 12.5"
+          ]
+        }
+      ],
+      "timeline": null,
+      "notes": [
+        "Repair performed manually after the import; the repaired document is not attached."
+      ],
+      "relatedKeys": [
+        "onshape-import:sheetmetalflange:no-importer-for-this-feature-type-yet"
+      ]
+    },
+    {
+      "key": "onshape-import:element:no-cadrs-equivalent-yet",
+      "title": "Onshape import: drawing elements have no cadrs equivalent yet",
+      "severity": "low",
+      "origin": "missing",
+      "reason": "no cadrs equivalent yet",
+      "labels": [
+        "onshape-import",
+        "element"
+      ],
+      "occurrences": 1,
+      "documents": [
+        {
+          "name": "Bracket Demo",
+          "onshapeId": "aaaa1111bbbb2222cccc3333"
+        }
+      ],
+      "elements": [
+        "Drawing 1"
+      ],
+      "examples": [
+        {
+          "document": "Bracket Demo",
+          "element": "Drawing 1",
+          "elementKind": "drawing",
+          "feature": "Drawing 1",
+          "featureKind": "application",
+          "outcome": "note",
+          "reason": "",
+          "repaired": null
+        }
+      ],
+      "timeline": null
+    }
+  ]
+}

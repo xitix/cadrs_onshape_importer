@@ -1,0 +1,26 @@
+{
+  "name": "cadrs-onshape-extractor",
+  "version": "0.1.0",
+  "description": "Import Onshape projects into cadrs, compare them with locally repaired cadrs documents, and draft tickets for missing features or differences",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "onshape-extractor": "bin/onshape-extractor.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "analyze": "node bin/onshape-extractor.mjs analyze",
+    "compare": "node bin/onshape-extractor.mjs compare"
+  },
+  "files": [
+    "bin",
+    "src",
+    "sources",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ]
+}
