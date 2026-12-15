@@ -37,7 +37,7 @@ Studio timeline and on some totals; the extractor uses `import-report.json` only
 | Added feature kinds | 1 `SheetMetalModel`, 1 `SheetMetal` (Flange), 2 `Extrude`, 2 `Sketch`, 1 `Chamfer`, 1 `Thread` |
 | Changed feature | one `Sketch`: **one construction line added**, points/constraints unchanged |
 | Parts | +1 (a previously missing part, created by the sheet-metal model) |
-| Assembly instances | +2 (one extra instance in each assembly, referencing the new part) |
+| Assembly instances | +2 (one per assembly, referencing the new part; one restores a missing instance, the other is an extra root-level instance relative to Onshape) |
 | Mates | unchanged (1 → 1) |
 | Elements | 4 matched, 0 added, 0 removed |
 

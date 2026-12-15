@@ -102,7 +102,7 @@ assemblies; 0/3 parts matched Onshape. Comparing the repaired copy with the impo
 | Added feature kinds | `SheetMetalModel`, `SheetMetal` (Flange), 2 `Extrude`, 2 `Sketch`, `Chamfer`, `Thread` |
 | Changed feature | 1 `Sketch`: one construction line added; points/constraints unchanged |
 | Added parts | 1 (the previously missing part, from the sheet-metal model) |
-| Added assembly instances | 2 (one extra root-level instance in each assembly, referencing the new part) |
+| Added assembly instances | 2 (one per assembly, referencing the new part; one restores a missing instance, the other is an extra root-level instance relative to Onshape) |
 | Mates / removed features | unchanged / none |
 | Generated tickets | 17 missing-function + 9 repair/difference = 26 |
 
